@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LEVELNOTE — Make progress playable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="shop.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">◒</span><span>LEVEL<span class="lime">NOTE</span></span></div>
+      <div class="profile-card"><div class="avatar">A</div><div><strong>Alex Morgan</strong><span>Level 07 · Focus runner</span></div><button class="more">•••</button></div>
+      
+      <div class="sidebar-label">YOUR ARCADE</div>
+      <nav class="nav"><button class="nav-item" data-view="arcade"><span>✦</span>Arcade <i class="nav-new">NEW</i></button><button class="nav-item" data-view="shop"><span>♢</span>Cosmetics</button></nav>
+      <div class="sidebar-bottom"><div class="streak"><span class="fire">♨</span><div><strong>3 day streak</strong><small>Keep the run alive</small></div><span class="streak-count">+3</span></div><div class="tip"><span>⌁</span><p>Complete a task to earn <em>+15 coins</em></p></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumb">WORKSPACE <span>/</span> TODAY</div><div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧<i></i></button><button class="help-btn">?</button><button class="play-btn" id="jumpArcade">PLAY ARCADE <span>→</span></button></div></header>
+      <section class="hero"><div><p class="eyebrow"><span class="status-dot"></span> THURSDAY, NOVEMBER 7</p><h1>Make progress<br><span>playable.</span></h1><p class="hero-copy">Capture the thought. Clear the level.<br>Your momentum is the reward.</p></div><div class="coin-wallet"><div class="coin-icon">◈</div><div><small>YOUR COINS</small><strong id="coinCount">120</strong></div><span class="wallet-plus">+</span></div></section>
+
+      <section class="dashboard-grid">
+        <div class="tasks-panel panel"><div class="section-head"><div><p class="section-kicker">MISSION CONTROL</p><h2>Today's quests <span id="taskCount">04</span></h2></div><button class="filter-btn">All tasks <span>⌄</span></button></div>
+          <form class="add-task" id="taskForm"><span class="plus">+</span><input id="taskInput" placeholder="Add a new task or note..." autocomplete="off" /><select id="taskReward" aria-label="Task reward"><option value="15">+15 coins</option><option value="25">+25 coins</option><option value="40">+40 coins</option></select><button type="submit">ADD QUEST</button></form>
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-message" id="emptyMessage" hidden>No quests here yet. Add one above to start your run.</div>
+          <div class="task-footer"><span><i class="mini-dot"></i> <b id="remainingCount">4</b> quests remaining</span><button id="clearCompleted">Clear completed <span>→</span></button></div>
+        </div>
+        <div class="side-column"><div class="focus-card panel"><div class="section-head compact"><div><p class="section-kicker">DAILY FOCUS</p><h2>Run progress</h2></div><span class="level-badge">LVL 07</span></div><div class="progress-wrap"><div class="progress-ring"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-value" id="ringValue" cx="60" cy="60" r="50"/></svg><div><strong id="progressPercent">40%</strong><small>complete</small></div></div><div class="progress-copy"><strong id="progressLabel">2 / 5 quests</strong><span>You're on a roll.<br>Keep going!</span><div class="xp-bar"><i id="xpBar"></i></div><small><b id="xpText">100</b> / 500 XP</small></div></div></div>
+          <div class="streak-card panel"><div><p class="section-kicker">CURRENT STREAK</p><h2>3 days <span>↗</span></h2><p>Best: 12 days</p></div><div class="week"><span> M </span><span> T </span><span class="today">W</span><span> T </span><span> F </span><span> S </span><span> S </span><div class="week-line"></div></div></div>
+        </div>
+      </section>
+
+      <section class="arcade-section" id="arcade"><div class="arcade-header"><div><p class="section-kicker">COIN BREAK</p><h2>Pac-man <span>01</span></h2></div><div class="arcade-meta"><span><i class="green-dot"></i> READY TO PLAY</span><span class="high-score">HIGH SCORE <b>2,480</b></span><button class="inventory-btn" id="inventoryButton">INVENTORY</button></div></div><div class="arcade-card"><div class="game-screen" id="gameScreen"><div class="scanlines"></div><div class="game-top"><span>1UP <b id="gameScore">000000</b></span><span>LEVEL 01</span><span>BEST <b>002480</b></span></div><div class="maze"><div class="maze-title">CLICK TO PLAY</div><div class="player sprite" id="player">◖</div><div class="ghost ghost-a">◆</div><div class="ghost ghost-b">◆</div><div class="pellet p1">·</div><div class="pellet p2">·</div><div class="pellet p3">·</div><div class="pellet p4">·</div><div class="power">✦</div></div><div class="controls">ARROW KEYS TO MOVE <span>•</span> SPACE TO PAUSE</div></div><div class="arcade-copy"><div class="game-badge">INVENTORY</div><h3>Your arcade items</h3><p>Equip cosmetics purchased from the shop.</p><div class="reward-note"><span>✦</span><div><strong>Click Cosmetics to equip</strong><small>Your selected item applies to the next run</small></div></div></div></div></section>
+      <footer><span>LEVELNOTE v0.1 · BUILT FOR MOMENTUM</span><span><span class="lime">●</span> LOCAL SAVE ENABLED · <button id="exportBackup" type="button">EXPORT BACKUP</button></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast">Quest complete! <b>+15 coins</b></div>
+  <div class="shop-modal" id="shopModal" aria-hidden="true"><div class="shop-window"><button class="shop-close" id="shopClose">×</button><p class="section-kicker">COSMETICS LAB</p><h2>Spend your coins.</h2><p class="shop-sub">Customize your next run with unlockable arcade skins.</p><div class="inventory-label">INVENTORY · CLICK AN OWNED ITEM TO EQUIP</div><div class="shop-items"><button class="shop-item" data-cost="60"><span class="shop-preview lime-preview">◖</span><span><b>Lime Runner</b><small>Pac-man glows lime · 60 ◈</small></span></button><button class="shop-item" data-cost="80"><span class="shop-preview pink-preview">◆</span><span><b>Cherry Ghost</b><small>All ghosts turn red like cherries · 80 ◈</small></span></button><button class="shop-item" data-cost="100"><span class="shop-preview grid-preview">▦</span><span><b>Night Grid</b><small>Blue neon maze theme · 100 ◈</small></span></button></div><div class="shop-balance">AVAILABLE <b id="shopCoins">120</b> ◈</div></div></div>
+  <script src="app.js?v=32"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "app": "LevelNote",
+  "version": "0.1",
+  "exportedAt": "2026-12-12T00:00:00.000Z",
+  "tasks": [
+    { "id": 1, "title": "Finalize Q4 presentation", "meta": "Work · 30 min", "reward": 15, "done": true },
+    { "id": 2, "title": "Read 10 pages of Atomic Habits", "meta": "Personal · 20 min", "reward": 15, "done": true },
+    { "id": 3, "title": "Send follow-up to design team", "meta": "Work · 10 min", "reward": 15, "done": false },
+    { "id": 4, "title": "Book dentist appointment", "meta": "Life admin · 5 min", "reward": 15, "done": false }
+  ],
+  "coins": 120,
+  "ownedCosmetics": [],
+  "equippedCosmetic": ""
+}
